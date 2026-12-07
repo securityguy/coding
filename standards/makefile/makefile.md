@@ -44,6 +44,10 @@ summary output, missing prerequisites, delegation to a root `test.sh`) is in
 `../go/tests.md`. Projects in other languages meet the same contract with
 their own tooling.
 
+For a Go project the suite includes the vulnerability scan, a `govulncheck`
+target that runs `go.bison9.com/vulncheck` at `@latest`; see "Vulnerability
+Scan" in `../go/tests.md`.
+
 ## `make build`
 
 Compiles the binaries and nothing else: no tests, no install. It serves the

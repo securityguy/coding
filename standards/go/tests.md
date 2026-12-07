@@ -60,6 +60,44 @@ unreliable. When reporting "all tests passed", confirm that no section was
 skipped. Missing external prerequisites (e.g. a required binary) must cause a
 non-zero exit, not a silent skip.
 
+## Vulnerability Scan
+
+`make test` includes a scan for known vulnerabilities. Every Go project has
+this target, exactly, and `test` depends on it:
+
+```makefile
+govulncheck:
+	@go run go.bison9.com/vulncheck/cmd/vulncheck@latest .
+```
+
+[vulncheck](https://github.com/BisonNine/vulncheck) runs the `govulncheck`
+found on the PATH and fails when the code calls a vulnerable function.
+
+- **Always `@latest`.** Do not pin vulncheck to a version: one release of it
+  must reach every project without a Makefile edit in each.
+- **Do not call `govulncheck` directly, and do not pin or install it from the
+  Makefile.** It is a prerequisite, installed and updated with Go
+  (`go install golang.org/x/vuln/cmd/govulncheck@latest`). vulncheck names it
+  when it is missing, which meets the missing-prerequisite rule above.
+- **A vulnerability is fixed by upgrading the dependency.** When no fixed
+  release exists yet, excuse that one advisory for a limited time in the
+  project's `b9.yaml`:
+
+  ```yaml
+  govulncheck:
+    enabled: true
+    ignore:
+      - id: GO-2026-0001              # the ID vulncheck printed
+        reason: no fixed release yet  # required
+        until: 20261231               # last day it is excused
+  ```
+
+  Always give `until` and keep it short. The entry is honoured through that
+  day; from the next day the scan fails again, so the exception comes back
+  for review. Delete the entry once the dependency is fixed.
+- **Never excuse a vulnerability any other way.** Do not turn the scan off,
+  drop the target from `test`, or ignore its exit status.
+
 ## `make clean` Drops the Test Cache
 
 `go test` replays a package's last passing result as `(cached)` when nothing

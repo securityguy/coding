@@ -18,5 +18,10 @@ applies.
   - `linux.md` — systemd units.
   - `macos.md` — launchd plists.
   - `windows.md` — Service Control Manager registration.
-- `ux/` — UX guidance principles.
+- `ux/` — UX standards for any user-facing work.
   - `ux.md` — sourcing rules for UX advice and review.
+  - `text.md` — user-facing text: messages, labels, status, and help.
+  - `design.md` — clean, attractive, easy-to-use web UIs and GUIs.
+  - `mistakes.md` — UI design that helps users avoid configuration mistakes.
+  - `accessibility.md` — WCAG 2.2 AA rules for web and native UIs.
+  - `cli.md` — command-line conventions: help, flags, streams, and exit codes.
